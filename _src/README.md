@@ -184,7 +184,9 @@ nad hlavičkou hlavní stránky byl 18. 11. 2026 odstraněn.
   a obsluha `data-skryt-po` v `site.js` zůstaly, pro další akci stačí vrátit `<aside class="ws-pruh">` nad hlavičku
   (předlohu najdete v historii gitu, commit f321359). Atribut `data-skryt-po` je konec akce (ISO 8601 s časovým
   pásmem); po něm pruh `site.js` skryje a build na prošlý termín upozorní.
-- **Nový termín nebo jiná akce** – termín a název jsou v textu na více místech (hledejte `19.`):
+- **Termín:** 2. 12. 2026 přesunut z 19. 11. 2026 na **neděli 24. 1. 2027 v 19:00** (45 minut, odkaz na Google Meet
+  zůstal stejný). Přihlášky na oba termíny jsou v jednom formuláři `workshop`, rozliší je skryté pole `akce`.
+- **Nový termín nebo jiná akce** – termín a název jsou v textu na více místech (hledejte `24.` a `neděl`):
   `_src/workshop.html` (title, description, og/twitter, JSON-LD `Event`, úvodní pás, karta Kdy / Kde / Jak dlouho,
   blok Přihláška, skryté pole `akce`), `_src/workshop-dekujeme.html` (termín, odkaz na Meet dvakrát, odkaz do
   Google Kalendáře), pruh v `_src/index.html` (text a `data-skryt-po`). Pak změňte `HOME_UPDATED_ISO` a zvyšte `?v=`.
