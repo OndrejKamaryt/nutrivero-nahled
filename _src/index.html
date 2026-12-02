@@ -35,7 +35,7 @@
 <link rel="preload" as="image" href="/assets/img/tereza-stul-1200.webp" imagesrcset="/assets/img/tereza-stul-640.webp 640w, /assets/img/tereza-stul-900.webp 900w, /assets/img/tereza-stul-1200.webp 1200w" imagesizes="(min-width: 437px) 488px, 112vw" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <!-- Při změně site.css nebo site.js zvyšte ?v= (soubory mají cache 1 hodinu). -->
-<link rel="stylesheet" href="/assets/css/site.css?v=20261110">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261202">
 <link rel="stylesheet" href="/assets/css/consent.css">
 <script type="application/ld+json">
 {
@@ -277,10 +277,16 @@
             <a href="#rezervace" class="btn btn-primary" style="min-height:56px; padding:0 32px; font-size:16px; font-weight:600">Domluvit nezávazný hovor</a>
             <!-- Majitelka 10. 11. 2026: správně je „certifikovaná poradkyně“, ne „akreditovaná“ (štítek v úvodu: „certifikovaná poradkyně“; sekce O mně: „s certifikací od roku 2024“; stránka workshopu: „certifikovaná výživová poradkyně“). K POTVRZENÍ MAJITELKOU: přesný název certifikátu nebo kurzu a kdo ho vydal. -->
             <div style="display:flex; flex-wrap:wrap; gap:8px 16px; font-size:14px; line-height:1.4; font-weight:500; white-space:nowrap"><span style="display:inline-flex; align-items:center; gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>20&nbsp;minut online</span><span style="display:inline-flex; align-items:center; gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>zdarma a&nbsp;nezávazně</span><span style="display:inline-flex; align-items:center; gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>certifikovaná poradkyně</span></div>
-            <span style="display:inline-flex; width:max-content; max-width:100%; align-items:center; gap:10px; padding:7px 16px 7px 7px; border-radius:999px; background-color:#FDFBF7; font-size:14px; line-height:1.35; font-weight:500">
-              <span aria-hidden="true" style="flex:none; width:30px; height:30px; border-radius:50%; background-color:#E1C243; color:var(--color-accent); display:flex; align-items:center; justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg></span>
+            <!-- Štítek s dárkem: od 2. 12. 2026 obrysový (návrh „Nutrivero web A vanocni guide“), aby se nebil s tlačítkem guide pod ním. -->
+            <span style="display:inline-flex; width:max-content; max-width:100%; align-items:center; gap:10px; padding:5px 14px 5px 5px; border:2px solid var(--color-accent); border-radius:999px; background-color:transparent; font-size:14px; line-height:1.35; font-weight:500">
+              <span aria-hidden="true" style="flex:none; width:30px; height:30px; border-radius:50%; background-color:transparent; color:var(--color-accent); display:flex; align-items:center; justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg></span>
               <span>Po hovoru vám pošlu písemné shrnutí a&nbsp;první 2&nbsp;až 3&nbsp;kroky na míru</span>
             </span>
+            <!-- Vánoční survival guide (sezónní, od 2. 12. 2026): tlačítko vede na sekci #vanocni-guide před Častými otázkami.
+                 Po svátcích ho odstraňte spolu se sekcí (viz _src/README.md, část Vánoční survival guide). -->
+            <div style="margin-top:8px; max-width:100%; display:flex; flex-direction:column; align-items:flex-start; gap:10px">
+              <a href="#vanocni-guide" class="btn btn-secondary btn-guide" style="max-width:100%; min-height:56px; padding:8px clamp(18px,4vw,28px) 8px 8px; gap:12px; font-size:16px; font-weight:600; line-height:1.25; text-align:left; border:2px solid #FDFBF7; color:var(--color-accent); background-color:#FDFBF7"><span aria-hidden="true" style="flex:none; width:36px; height:36px; border-radius:50%; background-color:#E1C243; color:var(--color-accent); display:flex; align-items:center; justify-content:center"><svg width="18" height="18" viewBox="14 14 36 36" style="display:block"><path d="M32 14 C33.5 27 37 30.5 50 32 C37 33.5 33.5 37 32 50 C30.5 37 27 33.5 14 32 C27 30.5 30.5 27 32 14 Z" fill="currentColor"></path></svg></span>Vánoční survival guide zdarma</a>
+            </div>
           </div>
         </div>
         <div style="flex:1 1 300px; min-width:0; max-width:min(375px,86vw); margin-right:calc(-1 * clamp(0px, 6vw - 20px, 60px)); align-self:flex-start; margin-top:clamp(-24px,-1.6vw,0px); position:relative; aspect-ratio:4 / 5">
@@ -579,6 +585,54 @@
     </div>
   </section>
 
+  <!-- Vánoční survival guide podle návrhu „Nutrivero web A vanocni guide“ (Claude Design, 2. 12. 2026). SEZÓNNÍ: po svátcích
+       sekci, tlačítko v úvodu a stránku _src/legal/vanocni-guide.html odstraňte (viz _src/README.md, část Vánoční survival guide).
+       Formulář Netlify Forms „guide“ – jména polí jsou klíče v Netlify, neměňte je: email (povinný), jmeno (nepovinné),
+       souhlas-novinky (nepovinný souhlas se zasíláním tipů a nabídek, hodnota „ano“; bez zaškrtnutí pole v Netlify chybí),
+       skrytá form-name, subject (předmět upozornění) a material (o jaký materiál jde) a past na roboty bot-field.
+       S JavaScriptem site.js po odeslání hned otevře guide v nové záložce (adresa z data-guide-url), žádost uloží AJAXem na „/“
+       a pod formulářem ukáže poděkování s odkazem na guide; bez JavaScriptu POST na /vanocni-guide/ (tam je odkaz na guide).
+       Návrh e-mail nikam neposílal (tlačítko jen otevřelo PDF) – web ho ukládá, jinak by formulář i souhlas neměly smysl.
+       PDF je na Google Disku a musí zůstat sdílené „kdokoli s odkazem“; při změně odkazu ho změňte tady dvakrát
+       (data-guide-url a odkaz v poděkování) a v _src/legal/vanocni-guide.html. -->
+  <section id="vanocni-guide" aria-labelledby="guide-nadpis" style="padding:clamp(40px,5vw,64px) 0 0">
+    <div style="max-width:1120px; margin:0 auto; padding:0 clamp(20px,5vw,56px)">
+      <div class="card-dark guide-box" style="position:relative; overflow:hidden; display:flex; flex-wrap:wrap; align-items:center; gap:28px clamp(32px,5vw,64px); padding:clamp(28px,4vw,48px); border-radius:var(--radius-lg); background-color:#035144; color:#EEE8DE">
+        <svg aria-hidden="true" viewBox="14 14 36 36" style="position:absolute; right:clamp(18px,3vw,40px); top:clamp(18px,3vw,36px); width:clamp(48px,7vw,96px); height:auto; pointer-events:none"><path d="M32 14 C33.5 27 37 30.5 50 32 C37 33.5 33.5 37 32 50 C30.5 37 27 33.5 14 32 C27 30.5 30.5 27 32 14 Z" fill="#E1C243"></path></svg>
+        <div style="flex:0 1 250px; min-width:0; display:flex; justify-content:center">
+          <img src="/assets/img/guide-titulka-460.jpg" srcset="/assets/img/guide-titulka-300.webp 300w, /assets/img/guide-titulka-460.webp 460w" sizes="230px" width="460" height="651" alt="Titulní strana Vánočního survival guide" loading="lazy" decoding="async" style="display:block; width:min(100%,230px); height:auto; border-radius:10px; box-shadow:0 24px 50px rgba(0,0,0,0.35); transform:rotate(-4deg)">
+        </div>
+        <div style="flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:16px">
+          <span style="align-self:flex-start; background-color:#E1C243; color:#254F44; font-size:13px; font-weight:700; line-height:1; letter-spacing:0.12em; text-transform:uppercase; padding:8px 14px; border-radius:999px">PDF zdarma</span>
+          <h2 id="guide-nadpis" style="margin:0; font-size:clamp(32px,4.08vw,44px); line-height:1.08; font-weight:400; letter-spacing:-0.025em">Vánoční <span style="color:#E1C243">survival guide</span></h2>
+          <p style="margin:0; max-width:560px; font-size:16px; line-height:1.6; text-wrap:pretty">Cukroví ano,&nbsp;výčitky ne. Tři pravidla podložená výzkumem,&nbsp;hotové odpovědi na řeči u&nbsp;stolu a&nbsp;plán na svátky,&nbsp;který vyplníte za pár minut. Zadejte e-mail a&nbsp;guide se vám hned otevře.</p>
+          <form class="guide-form" name="guide" method="POST" action="/vanocni-guide/" accept-charset="UTF-8" data-netlify="true" netlify-honeypot="bot-field" data-guide-form data-guide-url="https://drive.google.com/file/d/1bgFJf2gTd2M8eRMptXekX76ZF60HS42J/view?usp=sharing" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:16px; margin-top:4px">
+            <input type="hidden" name="form-name" value="guide">
+            <input type="hidden" name="subject" value="Web Nutrivero – Vánoční survival guide (%{submissionId})">
+            <input type="hidden" name="material" value="Vánoční survival guide">
+            <label for="guide-email" style="display:flex; flex-direction:column; gap:6px; min-width:0; font-size:14px; font-weight:600">E-mail<input class="form-control" id="guide-email" name="email" type="email" autocomplete="email" required style="background-color:#FDFBF7"></label>
+            <label for="guide-jmeno" style="display:flex; flex-direction:column; gap:6px; min-width:0; font-size:14px; font-weight:600">Jméno (nepovinné)<input class="form-control" id="guide-jmeno" name="jmeno" type="text" autocomplete="given-name" style="background-color:#FDFBF7"></label>
+            <label style="grid-column:1 / -1; display:flex; align-items:flex-start; gap:12px; font-size:14px; line-height:1.5; font-weight:500; cursor:pointer"><input type="checkbox" name="souhlas-novinky" value="ano" style="flex:none; width:20px; height:20px; margin:1px 0 0; accent-color:#E1C243">Chci dostávat tipy a&nbsp;nabídky od Nutrivero e-mailem. Souhlas můžu kdykoli odvolat.</label>
+            <!-- Past na roboty (netlify-honeypot): skrytá pro lidi i čtečky. -->
+            <p class="visually-hidden" aria-hidden="true"><label>Nevyplňujte: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+            <div style="grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px">
+              <button type="submit" class="btn btn-yellow" data-guide-submit style="min-height:56px; padding:0 32px; border:0; background-color:#E1C243; color:#254F44; font-size:16px; font-weight:600">Otevřít guide zdarma</button>
+              <span style="font-size:14px; line-height:1.5">Jak zpracovávám vaše údaje,&nbsp;najdete v&nbsp;<a href="/ochrana-osobnich-udaju/" style="color:#EEE8DE">zásadách zpracování osobních údajů</a>.</span>
+            </div>
+          </form>
+          <div role="status" aria-live="polite">
+            <div id="guide-hotovo" data-guide-hotovo tabindex="-1" hidden style="display:flex; flex-direction:column; align-items:flex-start; gap:10px">
+              <p style="margin:0; font-size:18px; line-height:1.4; font-weight:600">Děkuji, guide je váš.</p>
+              <p style="margin:0; font-size:15px; line-height:1.6">Otevřel se vám v&nbsp;nové záložce. Pokud se neotevřel, použijte tlačítko níže.</p>
+              <a class="btn btn-yellow" href="https://drive.google.com/file/d/1bgFJf2gTd2M8eRMptXekX76ZF60HS42J/view?usp=sharing" target="_blank" rel="noopener" style="min-height:52px; padding:0 28px; background-color:#E1C243; color:#254F44; font-size:16px; font-weight:600">Otevřít Vánoční survival guide</a>
+            </div>
+            <p data-guide-chyba hidden style="margin:0; font-size:14px; line-height:1.6">E-mail se nepodařilo uložit. Zkuste to prosím znovu, nebo mi napište na <a href="mailto:%%EMAIL%%" style="color:#EEE8DE">%%EMAIL%%</a>. Guide si mezitím můžete <a href="https://drive.google.com/file/d/1bgFJf2gTd2M8eRMptXekX76ZF60HS42J/view?usp=sharing" target="_blank" rel="noopener" style="color:#EEE8DE">otevřít tady</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="otazky" aria-labelledby="otazky-nadpis" style="padding:clamp(32px,4vw,48px) 0 clamp(24px,3vw,40px)">
     <div style="max-width:1120px; margin:0 auto; padding:0 clamp(20px,5vw,56px); display:flex; flex-wrap:wrap; gap:28px clamp(40px,6vw,80px)">
       <div style="flex:1 1 280px; min-width:0; display:flex; flex-direction:column; gap:clamp(32px,4vw,56px)">
@@ -761,7 +815,7 @@
   </footer>
 
 </div>
-<script src="/assets/js/site.js?v=20261110" defer></script>
+<script src="/assets/js/site.js?v=20261202" defer></script>
 <script src="/assets/js/consent.js?v=20261110" defer></script>
 </body>
 </html>

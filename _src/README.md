@@ -24,13 +24,14 @@ na něm nefunguje – GitHub Pages neumí přijímat odeslané formuláře.
 _src/                    zdroje – TADY se edituje
   config.json            hodnoty tokenů: společné + "targets" (netlify-nahled / preview / production)
   build.py               sestaví HTML, robots.txt a sitemap.xml (sitemap jen u ostrého webu)
-  index.html             hlavní stránka (včetně kontaktního formuláře a pruhu s pozvánkou na workshop)
+  index.html             hlavní stránka (včetně kontaktního formuláře a formuláře na Vánoční survival guide)
   workshop.html          stránka workshopu /workshop/ (vlastní rozvržení, přihláška přes Netlify Forms)
   workshop-dekujeme.html děkovací stránka /workshop/dekujeme/ s odkazem na Google Meet (noindex, není v sitemap)
   page-template.html     společná šablona podstránek (hlavička, patička, <head>)
   404.html               stránka „nenalezeno“
   legal/*.html           obsah podstránek: právní texty (GDPR, cookies, obchodní podmínky, odstoupení)
-                         a dekujeme.html (poděkování po odeslání formuláře bez JavaScriptu, noindex)
+                         a dekujeme.html (poděkování po odeslání formuláře bez JavaScriptu, noindex),
+                         vanocni-guide.html (odkaz na guide po odeslání formuláře „guide“ bez JavaScriptu, noindex)
   robots.txt             robots.txt ostrého webu (povoleno + odkaz na sitemap)
   robots-preview.txt     robots.txt náhledu (Disallow: /)
   sitemap.xml            šablona sitemap s tokeny (jen ostrý web; náhled sitemap nemá)
@@ -193,6 +194,33 @@ nad hlavičkou hlavní stránky byl 18. 11. 2026 odstraněn.
 - **Po akci** stránka sama nic nezmění (kromě pruhu): přihláška i odkaz na Meet zůstávají, dokud je neupravíte.
 - Právní texty: zásady zpracování osobních údajů (řádek „Webináře, kurzy a další akce“, souhlas se zasíláním tipů)
   a zásady cookies (odstavec „Přihláška na webinář nebo jinou akci“, události v kapitolách 6 a 7).
+
+### Vánoční survival guide (formulář „guide“, sezónní)
+
+Od 2. 12. 2026 podle návrhu „Nutrivero web A vanocni guide“ z Claude Design: tlačítko **Vánoční survival guide zdarma**
+v úvodu hlavní stránky (pod štítkem s dárkem, který je od té doby obrysový) a sekce `#vanocni-guide` před Častými
+otázkami s obálkou (`guide-titulka-300/460.webp`, `guide-titulka-460.jpg`) a formulářem.
+
+- **Formulář** je třetí formulář Netlify Forms, `name="guide"`. Pole (neměňte názvy): `email` (povinné), `jmeno`
+  (nepovinné), `souhlas-novinky` (nepovinný souhlas se zasíláním tipů a nabídek; hodnota `ano`, bez zaškrtnutí pole
+  chybí), skrytá `form-name`, `subject`, `material` (o jaký materiál jde) a past `bot-field`.
+- **Průběh:** s JavaScriptem `site.js` po odeslání hned otevře guide v nové záložce (adresa v `data-guide-url`
+  formuláře), žádost uloží AJAXem na `/` a místo formuláře ukáže poděkování s odkazem na guide. Při chybě vyzve
+  zkusit to znovu a nabídne odkaz na guide. Bez JavaScriptu se formulář odešle na `/vanocni-guide/`
+  (`_src/legal/vanocni-guide.html`, `noindex`, mimo sitemap), kde je odkaz na guide.
+- **Proti návrhu:** v návrhu tlačítko jen otevřelo PDF a e-mail nikam neodešlo. Web ho ukládá do Netlify Forms,
+  jinak by povinný e-mail i souhlas se zasíláním tipů neměly smysl.
+- **PDF** leží na Disku Google (odkaz z návrhu) a musí zůstat sdílené „kdokoli s odkazem“. Při změně souboru změňte
+  odkaz v `_src/index.html` (`data-guide-url`, odkaz v poděkování a v chybové hlášce) a v `_src/legal/vanocni-guide.html`.
+- **Měření:** formulář žádnou konverzi (`nv:lead` apod.) neposílá. Kdyby se měla měřit, doplňte ji i do zásad cookies.
+- **V Netlify:** formulář `guide` se objeví ve Forms po prvním nasazení. E-mailové upozornění platí pro všechny
+  formuláře, takže každé vyžádání guide pošle e-mail (omezit jde ve Forms → Form notifications). Žádosti bez
+  souhlasu (`souhlas-novinky` chybí) mažte do 3 měsíců, jak slibují zásady.
+- **Právní texty:** zásady zpracování osobních údajů (úvodní odstavec, V kostce, řádek „Materiály zdarma ke stažení“,
+  kapitola 8) a zásady cookies (odstavec „Formulář na materiály zdarma“, výčet údajů v Google Analytics). Datum
+  účinnosti obou zásad (`ZASADY_UPDATED`) je od té doby 2. 12. 2026.
+- **Po svátcích** odstraňte tlačítko v úvodu, sekci `#vanocni-guide`, `_src/legal/vanocni-guide.html` a obsluhu
+  v `site.js` (nebo je přepište pro další materiál), změňte `HOME_UPDATED_ISO` a zvyšte `?v=`.
 
 ## Build
 

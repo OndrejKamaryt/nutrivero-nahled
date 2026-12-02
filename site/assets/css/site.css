@@ -161,6 +161,16 @@ html:not(.js) .js-only { display: none !important; }
   background-color: #EBD06A !important;
   color: var(--color-accent) !important;
 }
+/* Vánoční survival guide (hlavní stránka, sezónní): světlé tlačítko v úvodu na hover ztmavne (návrh: style-hover
+   s pozadím a rámečkem v barvě accent), text je pak žlutý jako u ostatních tmavých tlačítek. */
+.btn-secondary.btn-guide:hover, .btn-secondary.btn-guide:active, .btn-secondary.btn-guide:focus-visible {
+  background-color: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
+  color: #E1C243 !important;
+}
+#vanocni-guide { scroll-margin-top: 72px; }
+/* Pole na tmavé kartě: tmavý rámeček fokusu by na pozadí #035144 zanikl, proto žlutý obrys navíc. */
+.guide-box .form-control:focus-visible { box-shadow: 0 0 0 3px var(--color-highlight); }
 
 /* Tlačítko, které vypadá jako odkaz v patičce */
 .link-button {

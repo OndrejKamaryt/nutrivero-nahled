@@ -1,5 +1,5 @@
 /* Nutrivero – chování stránky (menu, plynulá navigace, FAQ, reference, O mně, kontaktní formulář, přihláška
-   na workshop, pruh s pozvánkou, květinový slider).
+   na workshop, formulář pro Vánoční survival guide, pruh s pozvánkou, květinový slider).
    Bez závislostí; bezpečné pro defer i pro podstránky, kde některé prvky chybí. */
 (function () {
   'use strict';
@@ -85,11 +85,11 @@
 
   /* ───────── Plynulá navigace na stránce ─────────
      Stejná matematika jako v prototypu:
-     – #rezervace (goBook): horní hrana sekce − 72 px,
+     – #rezervace (goBook) a #vanocni-guide (goGuide): horní hrana sekce − 72 px,
      – ostatní kotvy (onNav): horní hrana + padding-top − výška hlavičky − 32 px. */
   function scrollTargetTop(el) {
     var top = el.getBoundingClientRect().top + window.pageYOffset;
-    if (el.id === 'rezervace') return top - 72;
+    if (el.id === 'rezervace' || el.id === 'vanocni-guide') return top - 72;
     var head = doc.querySelector('header');
     var pt = parseFloat(window.getComputedStyle(el).paddingTop) || 0;
     return top + pt - (head ? head.offsetHeight : 72) - 32;
@@ -495,6 +495,92 @@
         .catch(function () {
           if (timer) window.clearTimeout(timer);
           wFail();
+        });
+    });
+  }
+
+  /* ───────── Vánoční survival guide (hlavní stránka, Netlify Forms, formulář „guide“) ─────────
+     Událost submit přichází až po nativní kontrole polí (povinný e-mail). Guide se otevře hned v nové záložce,
+     ještě během obsluhy kliknutí (později by okno zastavil blokátor), a žádost se uloží AJAXem na kořen webu
+     (application/x-www-form-urlencoded, včetně form-name, subject, material a pasti bot-field). Po úspěchu se
+     formulář skryje a ukáže se poděkování s odkazem na guide (pro případ, že se záložka neotevřela). Při chybě
+     nebo po 20 s bez odpovědi se ukáže výzva zkusit to znovu (guide se podruhé neotevírá). Vyplněná past se tváří
+     jako úspěch, ale nic se neodešle. Signál konverze se neposílá – zásady cookies ho nepopisují; kdyby se měření
+     doplnilo, upravte i je. Bez JavaScriptu (nebo ve starém prohlížeči) se formulář odešle klasicky na action
+     (/vanocni-guide/, tam je odkaz na guide). */
+  var gForm = doc.querySelector('[data-guide-form]');
+  if (gForm && window.fetch && window.FormData && window.URLSearchParams) {
+    var gButton = gForm.querySelector('[data-guide-submit]');
+    var gButtonLabel = gButton ? gButton.textContent : '';
+    var gDone = doc.querySelector('[data-guide-hotovo]');
+    var gError = doc.querySelector('[data-guide-chyba]');
+    var gUrl = gForm.getAttribute('data-guide-url') || '';
+    var gOpened = false;
+    var gSending = false;
+    var gEndpoint = (doc.documentElement.getAttribute('data-base') || '') + '/';
+    var gSetSending = function (on) {
+      gSending = on;
+      gForm.setAttribute('aria-busy', on ? 'true' : 'false');
+      if (!gButton) return;
+      gButton.textContent = on ? 'Odesílám…' : gButtonLabel;
+      if (on) gButton.setAttribute('aria-disabled', 'true');
+      else gButton.removeAttribute('aria-disabled');
+    };
+    var gOpen = function () {
+      if (gOpened || !gUrl) return;
+      gOpened = true;
+      // noopener: otevřená stránka nedostane přístup k této záložce (window.open pak vrací null).
+      try { window.open(gUrl, '_blank', 'noopener'); } catch (err) { /* zbývá odkaz v poděkování */ }
+    };
+    var gShowDone = function () {
+      if (gError) gError.hidden = true;
+      gForm.hidden = true;
+      if (gDone) {
+        gDone.hidden = false;
+        try { gDone.focus(); } catch (err) { /* starší prohlížeče */ }
+      }
+    };
+    var gShowError = function () {
+      if (gError) gError.hidden = false;
+    };
+
+    gForm.addEventListener('submit', function (e) {
+      var body = '';
+      try {
+        body = new window.URLSearchParams(new window.FormData(gForm)).toString();
+      } catch (err) { body = ''; }
+      if (body.indexOf('form-name=') === -1) return;
+      e.preventDefault();
+      if (gSending) return;
+      if (gError) gError.hidden = true;
+
+      var bot = gForm.elements['bot-field'];
+      if (bot && typeof bot.value === 'string' && bot.value.trim()) { gForm.reset(); gShowDone(); return; }
+
+      gOpen();
+      gSetSending(true);
+      var ctrl = window.AbortController ? new window.AbortController() : null;
+      var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 20000) : null;
+      var opts = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body
+      };
+      if (ctrl) opts.signal = ctrl.signal;
+
+      window.fetch(gEndpoint, opts)
+        .then(function (r) {
+          if (r.ok) {
+            gForm.reset();
+            gShowDone();
+          } else {
+            gShowError();
+          }
+        })
+        .catch(gShowError)
+        .then(function () {
+          if (timer) window.clearTimeout(timer);
+          gSetSending(false);
         });
     });
   }
