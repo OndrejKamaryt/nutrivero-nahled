@@ -202,7 +202,7 @@ v úvodu hlavní stránky (pod štítkem s dárkem, který je od té doby obryso
 otázkami s obálkou (`guide-titulka-300/460.webp`, `guide-titulka-460.jpg`) a formulářem.
 
 - **Formulář** je třetí formulář Netlify Forms, `name="guide"`. Pole (neměňte názvy): `email` (povinné), `jmeno`
-  (nepovinné), `souhlas-novinky` (nepovinný souhlas se zasíláním tipů a nabídek; hodnota `ano`, bez zaškrtnutí pole
+  (nepovinné), `souhlas-novinky` (souhlas se zasíláním tipů a nabídek, od 9. 12. 2026 povinný; hodnota `ano`, jinak pole
   chybí), skrytá `form-name`, `subject`, `material` (o jaký materiál jde) a past `bot-field`.
 - **Průběh:** s JavaScriptem `site.js` po odeslání hned otevře guide v nové záložce (adresa v `data-guide-url`
   formuláře), žádost uloží AJAXem na `/` a místo formuláře ukáže poděkování s odkazem na guide. Při chybě vyzve
@@ -210,15 +210,20 @@ otázkami s obálkou (`guide-titulka-300/460.webp`, `guide-titulka-460.jpg`) a f
   (`_src/legal/vanocni-guide.html`, `noindex`, mimo sitemap), kde je odkaz na guide.
 - **Proti návrhu:** v návrhu tlačítko jen otevřelo PDF a e-mail nikam neodešlo. Web ho ukládá do Netlify Forms,
   jinak by povinný e-mail i souhlas se zasíláním tipů neměly smysl.
+- **Povinný souhlas (od 9. 12. 2026, pokyn majitelky):** zaškrtávátko `souhlas-novinky` má atribut `required`,
+  takže bez zaškrtnutí prohlížeč formulář neodešle a guide se neotevře (platí s JavaScriptem i bez něj). Počítají
+  s tím tři místa: úvodní odstavec sekce („zaškrtněte odběr tipů“) a v zásadách zpracování osobních údajů řádek
+  „Materiály zdarma ke stažení“ a kapitola 8. Kdyby se souhlas vrátil na nepovinný, upravte všechna tři.
 - **PDF** leží na Disku Google (odkaz z návrhu) a musí zůstat sdílené „kdokoli s odkazem“. Při změně souboru změňte
   odkaz v `_src/index.html` (`data-guide-url`, odkaz v poděkování a v chybové hlášce) a v `_src/legal/vanocni-guide.html`.
 - **Měření:** formulář žádnou konverzi (`nv:lead` apod.) neposílá. Kdyby se měla měřit, doplňte ji i do zásad cookies.
 - **V Netlify:** formulář `guide` se objeví ve Forms po prvním nasazení. E-mailové upozornění platí pro všechny
   formuláře, takže každé vyžádání guide pošle e-mail (omezit jde ve Forms → Form notifications). Žádosti bez
-  souhlasu (`souhlas-novinky` chybí) mažte do 3 měsíců, jak slibují zásady.
+  souhlasu (`souhlas-novinky` chybí – žádosti z doby před 9. 12. 2026, kdy byl souhlas nepovinný, a výjimečně
+  odeslání ze starého prohlížeče bez kontroly polí) mažte do 3 měsíců, jak slibují zásady, a tipy na ně neposílejte.
 - **Právní texty:** zásady zpracování osobních údajů (úvodní odstavec, V kostce, řádek „Materiály zdarma ke stažení“,
   kapitola 8) a zásady cookies (odstavec „Formulář na materiály zdarma“, výčet údajů v Google Analytics). Datum
-  účinnosti obou zásad (`ZASADY_UPDATED`) je od té doby 2. 12. 2026.
+  účinnosti obou zásad (`ZASADY_UPDATED`) bylo od té doby 2. 12. 2026, od zavedení povinného souhlasu je 9. 12. 2026.
 - **Po svátcích** odstraňte tlačítko v úvodu, sekci `#vanocni-guide`, `_src/legal/vanocni-guide.html` a obsluhu
   v `site.js` (nebo je přepište pro další materiál), změňte `HOME_UPDATED_ISO` a zvyšte `?v=`.
 

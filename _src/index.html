@@ -588,7 +588,9 @@
   <!-- Vánoční survival guide podle návrhu „Nutrivero web A vanocni guide“ (Claude Design, 2. 12. 2026). SEZÓNNÍ: po svátcích
        sekci, tlačítko v úvodu a stránku _src/legal/vanocni-guide.html odstraňte (viz _src/README.md, část Vánoční survival guide).
        Formulář Netlify Forms „guide“ – jména polí jsou klíče v Netlify, neměňte je: email (povinný), jmeno (nepovinné),
-       souhlas-novinky (nepovinný souhlas se zasíláním tipů a nabídek, hodnota „ano“; bez zaškrtnutí pole v Netlify chybí),
+       souhlas-novinky (souhlas se zasíláním tipů a nabídek, hodnota „ano“; od 9. 12. 2026 na pokyn majitelky POVINNÝ – atribut
+       required, bez zaškrtnutí prohlížeč formulář neodešle; počítá s tím úvodní odstavec sekce i zásady zpracování osobních
+       údajů, řádek „Materiály zdarma ke stažení“ a kapitola 8),
        skrytá form-name, subject (předmět upozornění) a material (o jaký materiál jde) a past na roboty bot-field.
        S JavaScriptem site.js po odeslání hned otevře guide v nové záložce (adresa z data-guide-url), žádost uloží AJAXem na „/“
        a pod formulářem ukáže poděkování s odkazem na guide; bez JavaScriptu POST na /vanocni-guide/ (tam je odkaz na guide).
@@ -605,14 +607,14 @@
         <div style="flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:16px">
           <span style="align-self:flex-start; background-color:#E1C243; color:#254F44; font-size:13px; font-weight:700; line-height:1; letter-spacing:0.12em; text-transform:uppercase; padding:8px 14px; border-radius:999px">PDF zdarma</span>
           <h2 id="guide-nadpis" style="margin:0; font-size:clamp(32px,4.08vw,44px); line-height:1.08; font-weight:400; letter-spacing:-0.025em">Vánoční <span style="color:#E1C243">survival guide</span></h2>
-          <p style="margin:0; max-width:560px; font-size:16px; line-height:1.6; text-wrap:pretty">Cukroví ano,&nbsp;výčitky ne. Tři pravidla podložená výzkumem,&nbsp;hotové odpovědi na řeči u&nbsp;stolu a&nbsp;plán na svátky,&nbsp;který vyplníte za pár minut. Zadejte e-mail a&nbsp;guide se vám hned otevře.</p>
+          <p style="margin:0; max-width:560px; font-size:16px; line-height:1.6; text-wrap:pretty">Cukroví ano,&nbsp;výčitky ne. Tři pravidla podložená výzkumem,&nbsp;hotové odpovědi na řeči u&nbsp;stolu a&nbsp;plán na svátky,&nbsp;který vyplníte za pár minut. Zadejte e-mail, zaškrtněte odběr tipů a&nbsp;guide se vám hned otevře.</p>
           <form class="guide-form" name="guide" method="POST" action="/vanocni-guide/" accept-charset="UTF-8" data-netlify="true" netlify-honeypot="bot-field" data-guide-form data-guide-url="https://drive.google.com/file/d/1bgFJf2gTd2M8eRMptXekX76ZF60HS42J/view?usp=sharing" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:16px; margin-top:4px">
             <input type="hidden" name="form-name" value="guide">
             <input type="hidden" name="subject" value="Web Nutrivero – Vánoční survival guide (%{submissionId})">
             <input type="hidden" name="material" value="Vánoční survival guide">
             <label for="guide-email" style="display:flex; flex-direction:column; gap:6px; min-width:0; font-size:14px; font-weight:600">E-mail<input class="form-control" id="guide-email" name="email" type="email" autocomplete="email" required style="background-color:#FDFBF7"></label>
             <label for="guide-jmeno" style="display:flex; flex-direction:column; gap:6px; min-width:0; font-size:14px; font-weight:600">Jméno (nepovinné)<input class="form-control" id="guide-jmeno" name="jmeno" type="text" autocomplete="given-name" style="background-color:#FDFBF7"></label>
-            <label style="grid-column:1 / -1; display:flex; align-items:flex-start; gap:12px; font-size:14px; line-height:1.5; font-weight:500; cursor:pointer"><input type="checkbox" name="souhlas-novinky" value="ano" style="flex:none; width:20px; height:20px; margin:1px 0 0; accent-color:#E1C243">Chci dostávat tipy a&nbsp;nabídky od Nutrivero e-mailem. Souhlas můžu kdykoli odvolat.</label>
+            <label style="grid-column:1 / -1; display:flex; align-items:flex-start; gap:12px; font-size:14px; line-height:1.5; font-weight:500; cursor:pointer"><input type="checkbox" name="souhlas-novinky" value="ano" required style="flex:none; width:20px; height:20px; margin:1px 0 0; accent-color:#E1C243">Chci dostávat tipy a&nbsp;nabídky od Nutrivero e-mailem. Souhlas můžu kdykoli odvolat.</label>
             <!-- Past na roboty (netlify-honeypot): skrytá pro lidi i čtečky. -->
             <p class="visually-hidden" aria-hidden="true"><label>Nevyplňujte: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
             <div style="grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px">
