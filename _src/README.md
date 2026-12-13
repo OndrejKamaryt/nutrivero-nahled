@@ -212,8 +212,9 @@ otázkami s obálkou (`guide-titulka-300/460.webp`, `guide-titulka-460.jpg`) a f
   jinak by povinný e-mail i souhlas se zasíláním tipů neměly smysl.
 - **Povinný souhlas (od 9. 12. 2026, pokyn majitelky):** zaškrtávátko `souhlas-novinky` má atribut `required`,
   takže bez zaškrtnutí prohlížeč formulář neodešle a guide se neotevře (platí s JavaScriptem i bez něj). Počítají
-  s tím tři místa: úvodní odstavec sekce („zaškrtněte odběr tipů“) a v zásadách zpracování osobních údajů řádek
-  „Materiály zdarma ke stažení“ a kapitola 8. Kdyby se souhlas vrátil na nepovinný, upravte všechna tři.
+  s tím čtyři místa: popisek zaškrtávátka („(povinné)“, od 13. 12. 2026, protože majitelka povinnost na webu
+  neviděla), úvodní odstavec sekce („zaškrtněte odběr tipů“) a v zásadách zpracování osobních údajů řádek
+  „Materiály zdarma ke stažení“ a kapitola 8. Kdyby se souhlas vrátil na nepovinný, upravte všechna čtyři.
 - **PDF** leží na Disku Google (odkaz z návrhu) a musí zůstat sdílené „kdokoli s odkazem“. Při změně souboru změňte
   odkaz v `_src/index.html` (`data-guide-url`, odkaz v poděkování a v chybové hlášce) a v `_src/legal/vanocni-guide.html`.
 - **Měření:** formulář žádnou konverzi (`nv:lead` apod.) neposílá. Kdyby se měla měřit, doplňte ji i do zásad cookies.
@@ -226,6 +227,21 @@ otázkami s obálkou (`guide-titulka-300/460.webp`, `guide-titulka-460.jpg`) a f
   účinnosti obou zásad (`ZASADY_UPDATED`) bylo od té doby 2. 12. 2026, od zavedení povinného souhlasu je 9. 12. 2026.
 - **Po svátcích** odstraňte tlačítko v úvodu, sekci `#vanocni-guide`, `_src/legal/vanocni-guide.html` a obsluhu
   v `site.js` (nebo je přepište pro další materiál), změňte `HOME_UPDATED_ISO` a zvyšte `?v=`.
+
+### Menu a cenové karty (od 13. 12. 2026)
+
+Podle pokynu majitelky (e-maily z 11. 12. 2026) a jejího návrhu v Claude Design „Nutrivero web A vanocni guide“:
+
+- **Menu** (počítačové i mobilní, na hlavní stránce, podstránkách i stránce 404) nemá položku „Časté otázky“.
+  Sekce `#otazky` na hlavní stránce zůstává a dál na ni vede seznam „Mohlo by vás zajímat“ na stránce 404.
+  Položka „Webináře“ v návrhu není, na webu zůstává.
+- **Cenové karty** mají odrážky podle návrhu: „Další recepty pro inspiraci: jídla do 30 minut“ (dříve „Sbírka
+  jídel do 30 minut“) a u jednorázové konzultace navíc „Bonus: edukační materiály na míru“. Stejně mluví odpověď
+  v Častých otázkách a popisy nabídek i otázek v JSON-LD – při další změně upravte všechna místa.
+- **Záměrné odchylky od návrhu** v sekci Cena zůstávají: věta o třech měsíčních splátkách pod nadpisem (obchodní
+  podmínky, čl. 5), „≈“ u měsíční ceny programu LIGHT (3 × 3 630 Kč není 10 900 Kč) a „místo tří“ u šesti hovorů
+  programu FULL (pod „NAVÍC OPROTI LIGHT“ by se to jinak dalo číst jako šest hovorů navíc). Tlačítko „Objednat
+  program“ je v návrhu skryté (`showObjednat` je vypnuté), web ho proto nemá.
 
 ## Build
 
