@@ -185,9 +185,10 @@ nad hlavičkou hlavní stránky byl 18. 11. 2026 odstraněn.
   a obsluha `data-skryt-po` v `site.js` zůstaly, pro další akci stačí vrátit `<aside class="ws-pruh">` nad hlavičku
   (předlohu najdete v historii gitu, commit f321359). Atribut `data-skryt-po` je konec akce (ISO 8601 s časovým
   pásmem); po něm pruh `site.js` skryje a build na prošlý termín upozorní.
-- **Termín:** 2. 12. 2026 přesunut z 19. 11. 2026 na **neděli 24. 1. 2027 v 19:00** (45 minut, odkaz na Google Meet
-  zůstal stejný). Přihlášky na oba termíny jsou v jednom formuláři `workshop`, rozliší je skryté pole `akce`.
-- **Nový termín nebo jiná akce** – termín a název jsou v textu na více místech (hledejte `24.` a `neděl`):
+- **Termín:** **čtvrtek 21. 1. 2027 v 19:00** (45 minut, odkaz na Google Meet se neměnil). Na pokyn majitelky
+  přesunut 14. 12. 2026 z neděle 24. 1. 2027 (tam 2. 12. 2026 z 19. 11. 2026). Přihlášky na všechny termíny jsou
+  v jednom formuláři `workshop`, rozliší je skryté pole `akce`.
+- **Nový termín nebo jiná akce** – termín a název jsou v textu na více místech (hledejte `21.` a `čtvrt`):
   `_src/workshop.html` (title, description, og/twitter, JSON-LD `Event`, úvodní pás, karta Kdy / Kde / Jak dlouho,
   blok Přihláška, skryté pole `akce`), `_src/workshop-dekujeme.html` (termín, odkaz na Meet dvakrát, odkaz do
   Google Kalendáře), pruh v `_src/index.html` (text a `data-skryt-po`). Pak změňte `HOME_UPDATED_ISO` a zvyšte `?v=`.
@@ -202,7 +203,7 @@ v úvodu hlavní stránky (pod štítkem s dárkem, který je od té doby obryso
 otázkami s obálkou (`guide-titulka-300/460.webp`, `guide-titulka-460.jpg`) a formulářem.
 
 - **Formulář** je třetí formulář Netlify Forms, `name="guide"`. Pole (neměňte názvy): `email` (povinné), `jmeno`
-  (nepovinné), `souhlas-novinky` (souhlas se zasíláním tipů a nabídek, od 9. 12. 2026 povinný; hodnota `ano`, jinak pole
+  (nepovinné), `souhlas-novinky` (nepovinný souhlas se zasíláním tipů a nabídek; hodnota `ano`, bez zaškrtnutí pole
   chybí), skrytá `form-name`, `subject`, `material` (o jaký materiál jde) a past `bot-field`.
 - **Průběh:** s JavaScriptem `site.js` po odeslání hned otevře guide v nové záložce (adresa v `data-guide-url`
   formuláře), žádost uloží AJAXem na `/` a místo formuláře ukáže poděkování s odkazem na guide. Při chybě vyzve
@@ -210,21 +211,20 @@ otázkami s obálkou (`guide-titulka-300/460.webp`, `guide-titulka-460.jpg`) a f
   (`_src/legal/vanocni-guide.html`, `noindex`, mimo sitemap), kde je odkaz na guide.
 - **Proti návrhu:** v návrhu tlačítko jen otevřelo PDF a e-mail nikam neodešlo. Web ho ukládá do Netlify Forms,
   jinak by povinný e-mail i souhlas se zasíláním tipů neměly smysl.
-- **Povinný souhlas (od 9. 12. 2026, pokyn majitelky):** zaškrtávátko `souhlas-novinky` má atribut `required`,
-  takže bez zaškrtnutí prohlížeč formulář neodešle a guide se neotevře (platí s JavaScriptem i bez něj). Počítají
-  s tím čtyři místa: popisek zaškrtávátka („(povinné)“, od 13. 12. 2026, protože majitelka povinnost na webu
-  neviděla), úvodní odstavec sekce („zaškrtněte odběr tipů“) a v zásadách zpracování osobních údajů řádek
-  „Materiály zdarma ke stažení“ a kapitola 8. Kdyby se souhlas vrátil na nepovinný, upravte všechna čtyři.
+- **Souhlas se zasíláním tipů je nepovinný** (od 14. 12. 2026, pokyn majitelky; od 9. do 14. 12. 2026 byl povinný).
+  Kdyby měl být zase povinný, upravte čtyři místa: atribut `required` a popisek zaškrtávátka, úvodní odstavec sekce
+  a v zásadách zpracování osobních údajů řádek „Materiály zdarma ke stažení“ a kapitolu 8 (hotové znění je
+  v commitech 742c7ad a 623ba3b). Předtím zvažte čl. 7 odst. 4 GDPR (svobodný souhlas).
 - **PDF** leží na Disku Google (odkaz z návrhu) a musí zůstat sdílené „kdokoli s odkazem“. Při změně souboru změňte
   odkaz v `_src/index.html` (`data-guide-url`, odkaz v poděkování a v chybové hlášce) a v `_src/legal/vanocni-guide.html`.
 - **Měření:** formulář žádnou konverzi (`nv:lead` apod.) neposílá. Kdyby se měla měřit, doplňte ji i do zásad cookies.
 - **V Netlify:** formulář `guide` se objeví ve Forms po prvním nasazení. E-mailové upozornění platí pro všechny
   formuláře, takže každé vyžádání guide pošle e-mail (omezit jde ve Forms → Form notifications). Žádosti bez
-  souhlasu (`souhlas-novinky` chybí – žádosti z doby před 9. 12. 2026, kdy byl souhlas nepovinný, a výjimečně
-  odeslání ze starého prohlížeče bez kontroly polí) mažte do 3 měsíců, jak slibují zásady, a tipy na ně neposílejte.
+  souhlasu (`souhlas-novinky` chybí) mažte do 3 měsíců, jak slibují zásady, a tipy na ně neposílejte.
 - **Právní texty:** zásady zpracování osobních údajů (úvodní odstavec, V kostce, řádek „Materiály zdarma ke stažení“,
   kapitola 8) a zásady cookies (odstavec „Formulář na materiály zdarma“, výčet údajů v Google Analytics). Datum
-  účinnosti obou zásad (`ZASADY_UPDATED`) bylo od té doby 2. 12. 2026, od zavedení povinného souhlasu je 9. 12. 2026.
+  účinnosti obou zásad (`ZASADY_UPDATED`) bylo od té doby 2. 12. 2026, od zavedení povinného souhlasu bylo 9. 12. 2026,
+  od jeho zrušení je 14. 12. 2026.
 - **Po svátcích** odstraňte tlačítko v úvodu, sekci `#vanocni-guide`, `_src/legal/vanocni-guide.html` a obsluhu
   v `site.js` (nebo je přepište pro další materiál), změňte `HOME_UPDATED_ISO` a zvyšte `?v=`.
 
