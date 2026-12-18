@@ -7,7 +7,7 @@
   "TELEFON": "734 575 195",
   "_poznamka_telefon": "TELEFON = telefon pro zobrazení. Mezi skupinami číslic jsou nezlomitelné mezery (zápis \\u00a0), aby se číslo nezalomilo na dva řádky.",
   "TELEFON_HREF": "+420734575195",
-  "UPDATED": "3. 11. 2026",
+  "UPDATED": "18. 12. 2026",
   "_poznamka_zasady": "ZASADY_UPDATED = datum účinnosti zásad zpracování osobních údajů a zásad používání cookies (stejný formát jako UPDATED). Je zvlášť, aby změna zásad neposunula datum účinnosti obchodních podmínek a formuláře pro odstoupení (ty používají UPDATED). V sitemap je to lastmod zásad a stránky o cookies.",
   "ZASADY_UPDATED": "14. 12. 2026",
   "_poznamka_lastmod": "HOME_UPDATED_ISO = datum poslední podstatné změny hlavní stránky a stránky workshopu (RRRR-MM-DD, lastmod v sitemap ostrého webu). Měňte jen při změně obsahu. U právních stránek se lastmod odvozuje z UPDATED.",
